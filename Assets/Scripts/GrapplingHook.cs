@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Collections;
+using System.Drawing; 
 using UnityEngine;
 
 public class GrapplingHook : MonoBehaviour
@@ -27,22 +28,36 @@ public class GrapplingHook : MonoBehaviour
                 origin: Camera.main.ScreenToWorldPoint(Input.mousePosition),
                 direction: Vector2.zero,
                 distance: Mathf.Infinity,
-                layerMask: grappleLayer
-                );
+                layerMask: grappleLayer);
 
-            if(hit.collider != null)
+            if (hit.collider != null)
             {
-                grapplePoint = hit.point;
-                grapplePoint.z = 0;
-                joint.connectedAnchor = grapplePoint;
-                joint.enabled = true;
-                joint.distance = grappleLength;
-                rope.SetPosition(0, grapplePoint);
-                rope.SetPosition(1, transform.position);
-                rope.enabled = true;
+                Vector3 hitPoint3 = new Vector3(hit.point.x, hit.point.y, 0f);
+
+                float maxDistSqr = grappleLength * grappleLength;
+                float distSqr = (hitPoint3 - transform.position).sqrMagnitude;
+
+                if (distSqr <= maxDistSqr)
+                {
+                    grapplePoint = hitPoint3;
+
+                    joint.connectedAnchor = grapplePoint;
+                    joint.enabled = true;
+
+                    float actualDistance = Mathf.Sqrt(distSqr);
+                    float ropeStartDistance = Mathf.Min(actualDistance, grappleLength);
+
+                    joint.distance = ropeStartDistance;
+
+                    rope.SetPosition(0, grapplePoint);
+                    rope.SetPosition(1, transform.position);
+                    rope.enabled = true;
+                }
             }
+
+
         }
-        if(Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButtonUp(0))
         {
             joint.enabled = false;
             rope.enabled = false;
