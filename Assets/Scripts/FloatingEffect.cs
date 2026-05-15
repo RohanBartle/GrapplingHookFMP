@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class FloatingEffect : MonoBehaviour
 {
-    public float speed = 2f;
-    public float height = 0.5f;
+    public float speed = 1.5f;
+    public float height = 0.3f;
 
     private Vector2 startPosition;
 
