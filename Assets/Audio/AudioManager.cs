@@ -5,7 +5,7 @@ public class AudioManager : MonoBehaviour
 {
     [SerializeField] AudioSource musicSource;
 
-        public AudioClip background;
+    public AudioClip background;
     private void Start()
     {
         musicSource.clip = background;
